@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* Animated page background gradient (covers the viewport behind app content) */
+html, body, #root {
+	height: 100%;
+}
+
+/* Use a ::before on body so the gradient sits behind everything and is easy to control */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0; /* top:0; right:0; bottom:0; left:0 */
+	z-index: -1; /* behind app content */
+	/* multi-stop linear gradient for rich color transitions */
+	background: linear-gradient(125deg, #ff1225 10%, #ffe169 25%, #ee5b37 50%, #7ee8fa 75%, #d22503 100%);
+	background-size: 200% 200%;
+	opacity: 0.95;
+	filter: saturate(1.05) contrast(1.02);
+	/* subtle blur and rounded corners to match the example aesthetic */
+	backdrop-filter: blur(0.3px);
+	/* animate the background position to create the moving effect */
+	animation: gradientShift 10s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+/* Optional helper class for sections that should sit on top of the gradient with better readability */
+.gradient-overlay {
+	position: relative;
+	z-index: 0; /* content sits above the gradient ::before */
+}
